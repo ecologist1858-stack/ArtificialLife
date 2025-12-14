@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人工生命シミュレーション - Particle Life</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <canvas id="canvas"></canvas>
+        <div class="controls">
+            <h1>🧬 人工生命</h1>
+            <p class="subtitle">Particle Life Simulation</p>
+
+            <div class="control-group">
+                <label>粒子の種類数: <span id="speciesValue">6</span></label>
+                <input type="range" id="speciesCount" min="2" max="8" value="6">
+            </div>
+
+            <div class="control-group">
+                <label>粒子数: <span id="particleValue">500</span></label>
+                <input type="range" id="particleCount" min="100" max="1500" value="500" step="50">
+            </div>
+
+            <div class="control-group">
+                <label>相互作用の強さ: <span id="forceValue">1.0</span></label>
+                <input type="range" id="forceFactor" min="0.1" max="2.0" value="1.0" step="0.1">
+            </div>
+
+            <div class="control-group">
+                <label>摩擦: <span id="frictionValue">0.05</span></label>
+                <input type="range" id="friction" min="0.01" max="0.2" value="0.05" step="0.01">
+            </div>
+
+            <div class="control-group">
+                <label>相互作用距離: <span id="radiusValue">80</span></label>
+                <input type="range" id="interactionRadius" min="30" max="150" value="80" step="5">
+            </div>
+
+            <div class="button-group">
+                <button id="resetBtn" class="btn btn-primary">🔄 リセット</button>
+                <button id="randomizeBtn" class="btn btn-secondary">🎲 ルールをランダム化</button>
+            </div>
+
+            <div class="matrix-container">
+                <h3>相互作用マトリックス</h3>
+                <p class="hint">各種の粒子間の引力(+)/斥力(-)</p>
+                <div id="matrix"></div>
+            </div>
+
+            <div class="info">
+                <p>FPS: <span id="fps">0</span></p>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
